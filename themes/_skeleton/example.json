@@ -1,0 +1,37 @@
+{
+  "deck_title": "自定义模版示例",
+  "template": "my_theme",
+  "slides": [
+    {
+      "title": "核心任务定义与方案总览",
+      "columns": [
+        {
+          "width": 1.0,
+          "title": "核心思路",
+          "blocks": [
+            {
+              "type": "bullets",
+              "bullet_style": "check",
+              "font_size_pt": 16,
+              "items": [
+                "明确输入数据与约束条件；",
+                "展示关键技术模块与定量收益。"
+              ]
+            }
+          ]
+        },
+        {
+          "width": 1.2,
+          "title": "结构示意",
+          "blocks": [
+            {
+              "type": "figure",
+              "weight": 1.0,
+              "placeholder": "核心架构示意（按 slot-size 1:1 绘制）"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

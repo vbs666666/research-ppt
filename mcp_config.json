@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "research_ppt_engine": {
+      "command": "python3",
+      "args": [
+        "engine/mcp_server.py"
+      ]
+    }
+  }
+}

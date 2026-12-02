@@ -1,0 +1,79 @@
+# L3 可退场模型纠偏清单（Model Guardrails）
+# ---------------------------------------------------------------------------
+# 用途：集中存放针对当前代基座模型常见通病的防呆规则，与核心 SKILL.md 彻底隔离。
+# 演进机制：
+#   - check_mode: static  -> 由 engine/core/validator.py 自动执行静态检查
+#   - check_mode: review  -> 由 agents/ppt-reviewer.md 在审稿时读取检查
+#   - 退场方式：基座升级后，若将某条 enabled 设为 false 跑真实任务不再复现，
+#               直接移入 guardrails/archived.yaml 即可，主文档零负担。
+# ---------------------------------------------------------------------------
+
+guardrails:
+  - id: no_closing_slide
+    enabled: true
+    category: structure
+    check_mode: static
+    severity: warn
+    detector: closing_slide_title
+    patterns:
+      - "谢谢"
+      - "感谢聆听"
+      - "感谢观看"
+      - "致谢"
+      - "thank\\s*you"
+      - "^q\\s*&\\s*a$"
+    rule: 除非用户明确要求，否则默认不生成“谢谢聆听 / Q&A”结束页。
+    symptom: 模型习惯性在末尾附带无信息量的致谢页。
+    retire_criteria: 连续 5 次未显式提醒仍不再自动追加致谢页。
+
+  - id: no_redundant_title_suffix
+    enabled: true
+    category: writing
+    check_mode: static
+    severity: warn
+    detector: title_regex
+    patterns:
+      - "[-—–：:]\\s*要(优化|解决|研究|回答)什么"
+      - "论文要(优化|解决)的(任务|问题)"
+      - "要优化什么任务"
+    rule: 主标题和卡片标题直指核心事实，严禁拼接自问自答或同义重复后缀。
+    symptom: 模型为了回应提示词常拼出“任务定义与研究背景-要优化什么任务”类废话标题。
+    retire_criteria: 基座在新任务中不再把提示词问题拼入标题。
+
+  - id: one_main_chart_per_card
+    enabled: true
+    category: layout
+    check_mode: static
+    severity: warn
+    detector: card_multi_figure
+    max_figures_in_multi_col_card: 1
+    rule: 多栏半页卡片内只放 1 张主统计图；若同章有 3–4 张定量图表，拆成 2 页两栏以留足坐标轴与数据标签空间。
+    symptom: 模型喜欢把分组柱状图与帕累托散点图硬塞进同一半栏导致数字碰撞。
+    retire_criteria: 基座自动按图表信息密度分页，不再把多张密集统计图挤入单卡。
+
+  - id: no_ai_jargon_metaphor
+    enabled: true
+    category: writing
+    check_mode: review
+    severity: warn
+    rule: 解释专业概念与失败案例必须忠于原文定义、公式与真实样例，严禁自造难以理解的比喻或口语黑话，也禁止未讲清任务就空谈“痛点”“范式”“抓手”。
+    symptom: 模型为求“通俗”臆造脱离原意的话术（如把跨间隙蒙皮权重泄漏写成“动左尾扯歪右尾”）。
+    retire_criteria: 基座稳定使用原文标准术语解释技术机制。
+
+  - id: figure_text_separation
+    enabled: true
+    category: figure
+    check_mode: review
+    severity: warn
+    rule: 自绘示意图/图表只保留核心图形与大字短标（≤ 8 字，1:1 比例下主标 ≥ 12.5pt、刻度 ≥ 11.5pt），严禁在图内塞入多行解释段落与原生正文重复。
+    symptom: 模型在矮画幅 matplotlib 图中写满长说明文字，渲染后过密且与下方要点重复。
+    retire_criteria: 基座自绘图默认保持精简短标并与原生 PPT 正文分工明确。
+
+  - id: official_terminology_consistency
+    enabled: true
+    category: fidelity
+    check_mode: review
+    severity: warn
+    rule: 全套 PPT 统一使用论文/项目官方模型名、数据集名与标准术语，不随意简称或中途换名。
+    symptom: 不同页对同一方法出现中英混译或简称不统一。
+    retire_criteria: 基座跨页自动保持实体名称一致。

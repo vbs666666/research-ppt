@@ -1,0 +1,60 @@
+# 复制整个 _skeleton 目录并重命名为 themes/<新模版id>/ 即可注册新模版
+id: my_theme
+name: 自定义汇报模版
+version: "1.0.0"
+aliases:
+  - my_theme
+description: 一句话概括该模版的视觉风格与结构特点。
+recommended_for: 适用汇报场景（如顶会口头报告、企业立项评审、周会简报等）。
+
+palette:
+  primary: "1B5E20"
+  line_gray: "CFD8DC"
+  card_border: "CFD8DC"
+  inner_gray: "F4F6F8"
+  text_dark: "1A1A1A"
+  text_body: "2B3038"
+  text_muted: "546E7A"
+
+master_colors:
+  dk2: "263238"
+  lt2: "F4F6F8"
+  accent1: "1B5E20"
+  accent2: "43A047"
+  accent3: "CFD8DC"
+  accent4: "ECEFF1"
+  accent5: "00ACC1"
+  accent6: "546E7A"
+
+cover_palette:
+  primary: "1B5E20"
+  primary_light: "E8F5E9"
+  line: "CFD8DC"
+  border: "CFD8DC"
+  dark: "1A1A1A"
+  muted: "546E7A"
+
+typography:
+  font_cn: "微软雅黑"
+  font_en: "微软雅黑"
+  title_pt: 28
+  card_header_pt: 18
+  body_pt: 16
+  min_body_pt: 16
+  min_global_pt: 14
+
+limits:
+  title_max_cjk: 22.0
+  card_title_max_cjk: 14.0
+
+defaults:
+  deck_title: "自定义项目汇报"
+  show_page_number: true
+
+layouts:
+  - id: columns
+    name: 自适应多栏卡片页
+    description: 极简顶线标题 + 1–3 栏圆角卡片。
+  - id: cover
+    name: 封面页（可选）
+    description: 同色系简洁封面页。

@@ -1,0 +1,209 @@
+{
+  "deck_title": "通用汇报模版示例",
+  "template": "general",
+  "show_page_number": true,
+  "page_number_start": 1,
+  "slides": [
+    {
+      "section_number": "01",
+      "title": "研究背景及现状-科学问题",
+      "layout": "logic_flow",
+      "flow": {
+        "top_node": {
+          "tag": "研究背景",
+          "text": "复杂场景数据退化加重，**跨域泛化弱**与**精度效率失衡**是当前核心瓶颈。"
+        },
+        "branches": [
+          {
+            "tag": "现状与不足",
+            "tag_align": "left",
+            "boxes": [
+              {
+                "style": "bordered",
+                "text": "现有单模态方法对弱纹理、低光与反光敏感，局部误差在全局优化中持续放大。"
+              },
+              {
+                "style": "shaded",
+                "text": "端到端网络依赖大量真值标注，在跨域与传感器偏移下缺乏显式物理约束。"
+              }
+            ]
+          },
+          {
+            "tag": "研究现状",
+            "tag_align": "right",
+            "boxes": [
+              {
+                "style": "bordered",
+                "text": "==几何增强方法==含显式匹配与神经表征两类，静态精度高但计算开销偏大。"
+              },
+              {
+                "style": "bordered",
+                "text": "==先验融合方法==引入基础模型与成像物理，但跨模态对齐仍停留浅层拼接。"
+              }
+            ]
+          }
+        ],
+        "bottom_node": {
+          "text": "三点科学问题"
+        }
+      },
+      "side_panel": {
+        "items": [
+          {
+            "title": "1. 弱纹理与强反光下如何构建稳定跨模态表征？",
+            "type": "figure_row",
+            "items": [
+              { "placeholder": "退化场景示意 A" },
+              { "placeholder": "特征响应对比 B" },
+              { "placeholder": "误差分布图 C" }
+            ]
+          },
+          {
+            "title": "2. 物理先验与深度语义如何实现紧耦合优化？",
+            "type": "figure_row",
+            "separator": "double_arrow",
+            "items": [
+              { "placeholder": "物理约束模型" },
+              { "placeholder": "跨模态特征耦合机制" }
+            ]
+          },
+          {
+            "title": "3. 实时推理条件下如何维持全局几何一致性？",
+            "type": "figure",
+            "placeholder": "多帧动态序列重建与一致性对比示意"
+          }
+        ]
+      }
+    },
+    {
+      "section_number": "02",
+      "title": "研究目标和研究内容",
+      "summary_box": {
+        "label": "研究目标",
+        "text": "基于**多模态同步采集**与**跨域基准评测**实验，明确==退化噪声==导致==几何漂移==与==特征失配==的耦合机制，通过**物理先验引导架构**探究多源特征的最优融合范式，构建高精度、强泛化的实时重建框架。"
+      },
+      "col_connector": "arrow",
+      "columns": [
+        {
+          "title": "研究内容一",
+          "subtitle": "退化场景的多模态数据表征与\n物理先验建模方法",
+          "inner_panel": true,
+          "blocks": [
+            {
+              "type": "bullets",
+              "bullet_style": "check",
+              "font_size_pt": 16,
+              "line_spacing": 1.35,
+              "items": [
+                "构建涵盖弱纹理、低光、高反光场景的同步评测基准与退化仿真管线；",
+                "量化不同成像退化因子对特征匹配及几何残差的影响边界。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "研究内容二",
+          "subtitle": "物理约束与深度特征紧耦合的\n协同推理网络设计",
+          "inner_panel": true,
+          "blocks": [
+            {
+              "type": "bullets",
+              "bullet_style": "check",
+              "font_size_pt": 16,
+              "line_spacing": 1.35,
+              "items": [
+                "设计双向跨模态注意力融合模块，联合优化局部几何精度与全局语义一致性；",
+                "引入不确定度加权损失函数，抑制异常观测对梯度更新的干扰。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "研究内容三",
+          "subtitle": "轻量化部署优化与多场景\n系统级闭环验证",
+          "inner_panel": true,
+          "blocks": [
+            {
+              "type": "bullets",
+              "bullet_style": "check",
+              "font_size_pt": 16,
+              "line_spacing": 1.35,
+              "items": [
+                "通过结构化剪枝与算子融合将单帧推理延迟压缩至实时阈值以内；",
+                "在室内外多源真实采集队列上完成端到端精度与鲁棒性验证。"
+              ]
+            }
+          ]
+        }
+      ],
+      "footer_strip": {
+        "label": "科学\n问题",
+        "items": [
+          "弱纹理与反光下如何提取稳定特征？",
+          "物理约束与深度特征如何紧耦合互补？",
+          "高精度重建与实时部署如何平衡？"
+        ]
+      }
+    },
+    {
+      "section_number": "03",
+      "title": "实验验证与核心性能对比",
+      "summary_box": {
+        "label": "核心结论",
+        "text": "所提方法在三大公开跨域基准上均取得最优综合精度，**平均绝对误差降低 24.6%**，弱纹理区域完整度提升至 **96.4%**，同时推理速度保持在 **32 FPS**。"
+      },
+      "columns": [
+        {
+          "width": 1.25,
+          "title": "多场景定性对比（改进前 → 改进后）",
+          "blocks": [
+            {
+              "type": "figure_row",
+              "weight": 1.0,
+              "separator": "arrow",
+              "items": [
+                {
+                  "subtitle": "基线方案（存在空洞与漂移）",
+                  "subtitle_bg": "F2F3F5",
+                  "placeholder": "基线重建结果图",
+                  "border": true
+                },
+                {
+                  "subtitle": "本文方案（边缘锐利完整）",
+                  "subtitle_bg": "F2F3F5",
+                  "placeholder": "本文方法重建结果图",
+                  "border": true
+                }
+              ],
+              "bottom_caption": "红框区域显示反光与弱纹理边界的几何误差显著收敛"
+            }
+          ]
+        },
+        {
+          "width": 0.95,
+          "title": "定量指标与消融分析",
+          "blocks": [
+            {
+              "type": "figure",
+              "weight": 1.2,
+              "title": "多基准误差与帧率帕累托对比",
+              "placeholder": "定量对比柱状图（1:1 物理尺寸绘制）",
+              "border": true
+            },
+            {
+              "type": "bullets",
+              "panel_bg": true,
+              "bullet_style": "check",
+              "font_size_pt": 16,
+              "line_spacing": 1.32,
+              "items": [
+                "==物理先验约束==贡献 14.2% 误差下降；",
+                "==不确定度加权==使极端反光场景失效率降低 61%。"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+id: general
+name: 通用汇报模版
+version: "2.0.0"
+aliases:
+  - general
+  - 通用
+  - 通用汇报
+  - 通用汇报模版
+  - 通用汇报模板
+  - common
+description: 学术蓝 (#01498B) 极简无 logo 体系：编号蓝方块 + 28pt 标题与水平灰线，支持逻辑流程图、顶目标卡 + 递进圆角卡片 + 底部咬合箭头条，以及 1–4 栏图文页。
+recommended_for: 通用科研汇报、论文精读、开题报告、答辩及工程项目汇报。
+
+palette:
+  primary: "01498B"
+  primary_mid: "185A9D"
+  line_gray: "C8CCD0"
+  card_border: "C5C9CE"
+  flow_border: "595959"
+  inner_gray: "F2F3F5"
+  panel_gray: "EEEFF1"
+  shaded_gray: "E4E6EA"
+  ribbon_a: "E3E5E9"
+  ribbon_b: "D5D9E0"
+  text_dark: "1A1A1A"
+  text_body: "2B3038"
+  text_muted: "4A525D"
+
+master_colors:
+  dk2: "2D333B"
+  lt2: "F2F3F5"
+  accent1: "01498B"
+  accent2: "185A9D"
+  accent3: "C8CCD0"
+  accent4: "D6DAE0"
+  accent5: "00B0F0"
+  accent6: "595959"
+
+cover_palette:
+  primary: "01498B"
+  primary_light: "EBF3FA"
+  line: "C8CCD0"
+  border: "C5C9CE"
+  dark: "1A1A1A"
+  muted: "4A525D"
+
+typography:
+  font_cn: "微软雅黑"
+  font_en: "微软雅黑"
+  title_pt: 28
+  badge_pt: 26
+  card_header_pt: 18
+  subtitle_pt: 16
+  body_pt: 16
+  pagenum_pt: 14
+  min_body_pt: 16
+  min_global_pt: 14
+
+limits:
+  title_max_cjk: 20.0
+  summary_max_cjk: 78
+  card_title_max_cjk: 14.0
+  footer_item_max_cjk: 22
+
+defaults:
+  deck_title: "通用科研与项目汇报"
+  show_page_number: true
+  title_sep: "-"
+  no_logo: true
+
+layouts:
+  - id: columns
+    name: 自适应圆角卡片页（1–4栏）
+    description: 支持顶部 summary_box 目标/结论卡、栏间蓝箭头 col_connector:"arrow"、灰底勾选面板 inner_panel 及底部咬合箭头条 footer_strip。
+  - id: logic_flow
+    name: 逻辑流程图 + 右侧视觉面板
+    description: 左侧自上而下正交蓝箭头逻辑图（背景 → 并行分支 → 汇聚问题）+ 右侧浅灰底叠放白卡。
+  - id: cover
+    name: 封面页（可选）
+    description: 学术蓝无 logo 简洁封面页，支持底部全景展示卡。
